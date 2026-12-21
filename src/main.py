@@ -7,7 +7,7 @@ def analyze_text(text: str) -> tuple[int, dict[str, int]]:
     words = text.casefold().split()
     if not words:
         raise ValueError("введите непустой текст.")
-    return len(words), dict(Counter(words))
+    return len(set(words)), dict(Counter(words))
 
 
 def main() -> None:
